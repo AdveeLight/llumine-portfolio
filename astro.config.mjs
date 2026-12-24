@@ -4,6 +4,6 @@ import { defineConfig } from 'astro/config';
 // (for example https://llumine-portfolio.pages.dev). It is used for
 // link previews (Open Graph images) and the canonical URL.
 export default defineConfig({
-  site: 'https://llumine-portfolio.pages.dev',
+  site: 'https://llumine-portfolio.deuwel.workers.dev',
   build: { format: 'directory' },
 });

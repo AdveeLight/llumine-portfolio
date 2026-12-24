@@ -13,8 +13,8 @@ backend:
 publish_mode: simple
 media_folder: public/uploads
 public_folder: /uploads
-site_url: https://llumine-portfolio.pages.dev
-display_url: https://llumine-portfolio.pages.dev
+site_url: https://llumine-portfolio.deuwel.workers.dev
+display_url: https://llumine-portfolio.deuwel.workers.dev
 
 collections:
   - name: projects
