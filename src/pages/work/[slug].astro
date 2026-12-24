@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects', (p) => p.data.published)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: i > 0 ? projects[i - 1] : undefined,
+      next: i < projects.length - 1 ? projects[i + 1] : undefined,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<Base title={d.title} description={d.summary} image={d.cover || undefined}>
+  <article class="container">
+    <header class="case-head">
+      <p class="eyebrow"><a href="/work/" style="text-decoration:none">← All work</a></p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>{d.client}</dd></div>
+        <div><dt>Year</dt><dd>{d.year}</dd></div>
+        <div><dt>My role</dt><dd>{d.role}</dd></div>
+        {d.link && (
+          <div><dt>Link</dt><dd><a href={d.link} rel="noopener" target="_blank">View project ↗</a></dd></div>
+        )}
+      </dl>
+    </header>
+
+    <div class="cover">
+      {d.cover
+        ? <img src={d.cover} alt={`${d.title} brand identity`} width="1600" height="900" />
+        : <div class="placeholder" aria-hidden="true">{initials}</div>}
+    </div>
+
+    <div class="prose">
+      <h2>What I did</h2>
+      <Content />
+    </div>
+
+    {d.outcome && (
+      <div class="outcome"><strong>Outcome</strong><p>{d.outcome}</p></div>
+    )}
+
+    {d.gallery.length > 0 && (
+      <div class="gallery">
+        {d.gallery.map((g) => (
+          <figure>
+            <img src={g.image} alt={g.caption || `${d.title} detail`} loading="lazy" />
+            {g.caption && <figcaption>{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`/work/${prev.id}/`}><small>Previous</small>{prev.data.title}</a> : <span></span>}
+      {next ? <a class="next" href={`/work/${next.id}/`}><small>Next</small>{next.data.title}</a> : <span></span>}
+    </nav>
+  </article>
+  <CTA />
+</Base>

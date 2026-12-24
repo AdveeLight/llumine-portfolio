@@ -1,0 +1,16 @@
+{
+  "name": "Deuwel Yusuf",
+  "studio": "Llumine Studios",
+  "location": "Kano, Nigeria",
+  "headline": "Brand strategy, turned into identities that hold together.",
+  "intro": "I'm Deuwel Yusuf. I help businesses work out who they are, then design the mark, type, colour and rules that keep that identity consistent everywhere it appears.",
+  "email": "jonathanyusuf019@gmail.com",
+  "upwork": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384",
+  "ogImage": "",
+  "services": [
+    { "title": "Brand strategy", "text": "Discovery, positioning, purpose and the attributes every design decision is tested against." },
+    { "title": "Logo and identity design", "text": "Marks, wordmarks, colour and typography, built as a system rather than a single logo." },
+    { "title": "Brand guidelines", "text": "Lockups, clear space, minimum sizes and usage rules, so any team can apply the brand correctly." },
+    { "title": "UI/UX design", "text": "Websites and apps that carry the brand through to the screen." }
+  ]
+}

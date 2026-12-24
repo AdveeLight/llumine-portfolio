@@ -1,0 +1,47 @@
+/* Llumine design tokens. Change the look of the whole site from here. */
+:root {
+  --cream: #f7f3ea;
+  --ink: #111111;
+  --orange: #e8431a;
+
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --muted: #5a554c;
+  --line: rgba(17, 17, 17, 0.14);
+  --card: #fffdf7;
+  --glass: rgba(255, 253, 247, 0.72);
+  --accent: var(--orange);
+  --accent-text: #b8310f; /* darker orange for small text on cream (passes contrast) */
+  --on-accent: #ffffff;
+  --blob-a: rgba(232, 67, 26, 0.16);
+  --blob-b: rgba(17, 17, 17, 0.06);
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --gutter: 20px;
+  --max: 1120px;
+  --blur: 14px;
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.05), 0 12px 32px -12px rgba(17, 17, 17, 0.18);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f0e0c;
+  --fg: #f4efe4;
+  --muted: #a8a298;
+  --line: rgba(244, 239, 228, 0.16);
+  --card: #181613;
+  --glass: rgba(24, 22, 19, 0.72);
+  --accent: #ff6a3d;
+  --accent-text: #ff7d55;
+  --on-accent: #111111;
+  --blob-a: rgba(255, 106, 61, 0.18);
+  --blob-b: rgba(244, 239, 228, 0.05);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -14px rgba(0, 0, 0, 0.7);
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+}

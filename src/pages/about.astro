@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import site from '../content/settings/site.json';
+---
+<Base title="About" description="Deuwel Yusuf, brand strategist and identity designer, founder of Llumine Studios in Kano, Nigeria.">
+  <section class="container hero">
+    <p class="eyebrow">About</p>
+    <h1>Strategy-led brand designer.</h1>
+  </section>
+  <section class="container section" style="padding-top:0">
+    <div class="prose">
+      <p>I'm Deuwel Yusuf, a brand strategist and identity designer based in {site.location}. I run {site.studio}, a studio focused on brand strategy, logo design, visual identity systems and creative direction, and I've done so since 2024.</p>
+      <p>My design work began with graphics, logos and print. Over the last year I've moved deeper into the strategic side: discovery, positioning and the rules that keep an identity consistent after the project ends. A logo is the visible part. The system behind it is what makes a brand last.</p>
+      <p>I've worked with businesses in real estate, finance, agtech, edtech, fashion, beauty, events and broadcasting. I also hold a B.Sc. in Computer Science from Ahmadu Bello University, which is why I build my systems and automation as carefully as I build the visuals.</p>
+      <h2>Working with me</h2>
+      <p>Tell me what the brand needs to achieve. I'll ask the questions that get to the real brief, and I'll show my reasoning at every step so you can see why each decision was made.</p>
+    </div>
+  </section>
+  <CTA />
+</Base>

@@ -1,0 +1,9 @@
+import { defineConfig } from 'astro/config';
+
+// After your first deploy, replace this with your real address
+// (for example https://llumine-portfolio.pages.dev). It is used for
+// link previews (Open Graph images) and the canonical URL.
+export default defineConfig({
+  site: 'https://llumine-portfolio.pages.dev',
+  build: { format: 'directory' },
+});

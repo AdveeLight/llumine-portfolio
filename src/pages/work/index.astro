@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTA from '../../components/CTA.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.published)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Base title="Work" description="Brand strategy and identity projects by Deuwel Yusuf of Llumine Studios.">
+  <section class="container hero">
+    <p class="eyebrow">Work</p>
+    <h1>Selected brand projects</h1>
+    <p class="lead">Each one starts with strategy and ends with a system the client can use without me.</p>
+  </section>
+  <section class="container section" style="padding-top:0">
+    {projects.length === 0
+      ? <p class="muted">Projects are being added. Check back soon.</p>
+      : <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>}
+  </section>
+  <CTA />
+</Base>

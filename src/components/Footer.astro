@@ -1,0 +1,13 @@
+---
+import site from '../content/settings/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container foot">
+    <span>© {year} {site.name} · {site.studio} · {site.location}</span>
+    <span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.upwork && <> · <a href={site.upwork} rel="noopener">Upwork</a></>}
+    </span>
+  </div>
+</footer>

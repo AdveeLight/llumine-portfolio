@@ -1,0 +1,18 @@
+---
+import site from '../content/settings/site.json';
+interface Props { heading?: string; text?: string; }
+const {
+  heading = 'Got a brand that needs to hold together?',
+  text = 'Tell me where it is now and where it needs to go. I will tell you honestly how I would approach it.',
+} = Astro.props;
+---
+<section class="container section">
+  <div class="cta">
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>Email me</a>
+      <a class="btn btn-ghost" href="/work/">See the work</a>
+    </div>
+  </div>
+</section>

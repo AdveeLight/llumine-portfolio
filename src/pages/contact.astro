@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/settings/site.json';
+---
+<Base title="Contact" description="Get in touch with Deuwel Yusuf of Llumine Studios.">
+  <section class="container hero">
+    <p class="eyebrow">Contact</p>
+    <h1>Let's talk about your brand.</h1>
+    <p class="lead">The fastest way to reach me is email. Tell me about the business, what isn't working yet and your timeline, and I'll reply with how I'd approach it.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>{site.email}</a>
+      {site.upwork && <a class="btn btn-ghost" href={site.upwork} rel="noopener" target="_blank">Hire me on Upwork ↗</a>}
+    </div>
+  </section>
+</Base>
