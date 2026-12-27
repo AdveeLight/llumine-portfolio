@@ -45,6 +45,23 @@ collections:
         fields:
           - { label: Image, name: image, widget: image }
           - { label: Caption, name: caption, widget: string, required: false }
+      - label: Category
+        name: category
+        widget: select
+        required: false
+        options: ["Brand identity", "Brand strategy", "Brand guidelines", "UI/UX", "Other"]
+        hint: "Shown as a tag, and used for the filter buttons on the Work page."
+      - label: Page colour
+        name: tone
+        widget: select
+        default: cream
+        options:
+          - { label: Cream, value: cream }
+          - { label: Ink (near-black), value: ink }
+          - { label: Blue, value: blue }
+          - { label: Violet, value: violet }
+          - { label: Orange, value: orange }
+        hint: "The colour of this project's page."
       - { label: Order, name: order, widget: number, value_type: int, default: 100, hint: "Lower numbers appear first." }
       - { label: Show on home page, name: featured, widget: boolean, default: false }
       - { label: Published, name: published, widget: boolean, default: true, hint: "Turn off to hide a project without deleting it." }
@@ -77,14 +94,57 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Studio, name: studio, widget: string }
           - { label: Location, name: location, widget: string }
-          - { label: Home page headline, name: headline, widget: string }
+          - { label: Home page headline, name: headline, widget: string, hint: "Put *asterisks* around words to make them italic." }
           - { label: Home page intro, name: intro, widget: text }
           - { label: Email, name: email, widget: string }
           - { label: Upwork link, name: upwork, widget: string, required: false }
           - { label: Link preview image, name: ogImage, widget: image, required: false, hint: "Shown when the site link is shared. 1200x630." }
+          - { label: Portrait photo, name: portrait, widget: image, required: false, hint: "Shown on the About page. Portrait orientation, 4:5, under 500 KB." }
+          - label: Home page video
+            name: heroVideo
+            widget: object
+            required: false
+            hint: "Optional. A short silent loop, MP4, ideally under 15 MB. Leave empty to show the prism graphic."
+            fields:
+              - { label: Video file, name: src, widget: file, required: false }
+              - { label: Poster image (shown before it plays), name: poster, widget: image, required: false }
+          - label: Closing call to action
+            name: closing
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string, hint: "Use *asterisks* for italics." }
+              - { label: Text, name: text, widget: text }
+          - { label: Footer heading, name: footerHeading, widget: string }
+          - label: Client names (strip on the home page)
+            name: clients
+            widget: list
+            field: { label: Name, name: name, widget: string }
+          - label: Numbers
+            name: stats
+            widget: list
+            hint: "Use {projects} as the value to count your published projects automatically."
+            fields:
+              - { label: Big value, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+              - { label: Description, name: text, widget: text }
+          - label: Social links
+            name: socials
+            widget: list
+            fields:
+              - { label: Name, name: label, widget: string }
+              - { label: Link, name: url, widget: string }
           - label: Services
             name: services
             widget: list
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Text, name: text, widget: text }
+              - label: Projects that prove it (up to 2)
+                name: projects
+                widget: relation
+                collection: projects
+                search_fields: ["title"]
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                multiple: true
+                required: false

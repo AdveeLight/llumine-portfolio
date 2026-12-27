@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found">
+<Base title="Page not found" tone="ink" footerTone="cream">
   <section class="container hero">
-    <p class="eyebrow">404</p>
-    <h1>That page doesn't exist.</h1>
+    <h1>That page <em>doesn’t exist.</em></h1>
     <p class="lead">It may have moved. Head back to the work or the home page.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="/work/">See the work</a>
-      <a class="btn btn-ghost" href="/">Home</a>
+    <div class="pill-row center">
+      <a class="pill" href="/work/">See the work <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="pill pill--ghost" href="/">Home</a>
     </div>
   </section>
 </Base>

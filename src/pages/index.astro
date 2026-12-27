@@ -2,8 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import Services from '../components/Services.astro';
+import Stats from '../components/Stats.astro';
 import CTA from '../components/CTA.astro';
 import site from '../content/settings/site.json';
+import { emphasize } from '../lib/helpers';
 
 const all = (await getCollection('projects', (p) => p.data.published)).sort(
   (a, b) => a.data.order - b.data.order,
@@ -13,69 +17,58 @@ const quotes = (await getCollection('testimonials', (t) => t.data.published)).so
   (a, b) => a.data.order - b.data.order,
 );
 ---
-<Base>
+<Base tone="cream" footerTone="ink">
   <section class="container hero">
-    <p class="eyebrow">{site.studio} · {site.location}</p>
-    <h1>{site.headline}</h1>
+    <h1 set:html={emphasize(site.headline)} />
     <p class="lead">{site.intro}</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="/work/">See the work</a>
-      <a class="btn btn-ghost" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project</a>
+    <div class="pill-row center">
+      <a class="pill" href="/work/">See the work <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="pill pill--ghost" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project</a>
     </div>
   </section>
+
+  <div class="container"><HeroMedia /></div>
 
   {featured.length > 0 && (
     <section class="container section" id="work">
-      <p class="eyebrow">Selected work</p>
-      <h2>Brands I have built from strategy to system</h2>
-      <div class="grid three">
-        {featured.map((p) => <ProjectCard project={p} />)}
+      <div class="section-head">
+        <h2>Selected <em>work</em></h2>
+        <a class="pill pill--ghost" href="/work/">View all work <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="tile-grid" data-cols={featured.length === 3 ? 3 : 2}>
+        {featured.map((p, i) => <ProjectCard project={p} index={i} showSummary />)}
       </div>
     </section>
   )}
 
-  <section class="container section">
-    <p class="eyebrow">How I work</p>
-    <h2>Strategy first, so every design choice has a reason</h2>
-    <div class="steps">
-      <div class="step">
-        <h3>Discover and position</h3>
-        <p>I work out what the brand stands for, who it is for and where it should sit, then turn that into a purpose and a short set of attributes.</p>
-      </div>
-      <div class="step">
-        <h3>Design the identity</h3>
-        <p>The mark, wordmark, colour and typography are tested against those attributes. If a choice can't be explained, it doesn't ship.</p>
-      </div>
-      <div class="step">
-        <h3>Build the system</h3>
-        <p>Lockups, colour versions, clear space, minimum sizes and applications, documented so any team can use the brand consistently.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="container section">
-    <p class="eyebrow">What I do</p>
-    <h2>Services</h2>
-    <div class="services">
-      {site.services.map((s) => (
-        <div class="service"><h3>{s.title}</h3><p>{s.text}</p></div>
-      ))}
-    </div>
-  </section>
-
-  {quotes.length > 0 && (
-    <section class="container section">
-      <p class="eyebrow">Client feedback</p>
-      <div class="grid">
-        {quotes.map((q) => (
-          <blockquote class="quote">
-            <p>“{q.data.quote}”</p>
-            <footer>{q.data.name}{q.data.role ? `, ${q.data.role}` : ''}</footer>
-          </blockquote>
-        ))}
-      </div>
+  {site.clients.length > 0 && (
+    <section class="container" aria-label="Clients">
+      <ul class="clients" data-reveal>
+        {site.clients.map((c) => <li>{c}</li>)}
+      </ul>
     </section>
   )}
 
-  <CTA />
+  <section class="container section">
+    <div class="section-head">
+      <h2>What <em>I do</em></h2>
+      <a class="pill pill--ghost" href="/services/">All services <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <Services mode="compact" />
+  </section>
+
+  <section class="container section" style="padding-top:0">
+    <Stats />
+  </section>
+
+  {quotes.length > 0 && quotes.slice(0, 2).map((q) => (
+    <section class="container">
+      <figure class="testimonial" style="margin-inline:0" data-reveal>
+        <blockquote>“{q.data.quote}”</blockquote>
+        <figcaption class="label muted">{q.data.name}{q.data.role ? `, ${q.data.role}` : ''}</figcaption>
+      </figure>
+    </section>
+  ))}
+
+  <CTA tone="orange" />
 </Base>

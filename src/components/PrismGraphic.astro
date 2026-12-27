@@ -1,0 +1,33 @@
+---
+// The Llumine device: one beam of light enters a prism and leaves as a spectrum.
+// Drawn in currentColor (beam and prism) plus spectrum rays. Swap for your final logo mark later.
+interface Props { class?: string; rays?: number; }
+const { class: cls = '', rays = 13 } = Astro.props;
+
+function hsl(h: number, s: number, l: number) {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const c = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    return Math.round(255 * c).toString(16).padStart(2, '0');
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+const ox = 213, oy = 123;
+const lines = Array.from({ length: rays }, (_, i) => {
+  const t = i / (rays - 1);
+  const angle = ((3 + 27 * t) * Math.PI) / 180;
+  return {
+    y2: +(oy + Math.tan(angle) * (360 - ox)).toFixed(1),
+    color: hsl(14 + (268 - 14) * t, 0.85, 0.58),
+  };
+});
+---
+<svg class={`prism ${cls}`} viewBox="0 0 360 240" fill="none" aria-hidden="true" focusable="false">
+  <line x1="0" y1="126" x2="135" y2="107" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M170 34 L248 196 L92 196 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+  <line x1="135" y1="107" x2="213" y2="123" stroke="currentColor" stroke-width="1.5" opacity="0.55" />
+  {lines.map((r) => (
+    <line x1={ox} y1={oy} x2="360" y2={r.y2} stroke={r.color} stroke-width="1.7" stroke-linecap="round" />
+  ))}
+</svg>

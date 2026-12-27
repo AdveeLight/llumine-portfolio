@@ -1,15 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
+import PrismGraphic from '../components/PrismGraphic.astro';
 import site from '../content/settings/site.json';
 ---
-<Base title="Contact" description="Get in touch with Deuwel Yusuf of Llumine Studios.">
+<Base title="Contact" description="Get in touch with Deuwel Yusuf of Llumine Studios." tone="orange" footerTone="ink">
   <section class="container hero">
-    <p class="eyebrow">Contact</p>
-    <h1>Let's talk about your brand.</h1>
-    <p class="lead">The fastest way to reach me is email. Tell me about the business, what isn't working yet and your timeline, and I'll reply with how I'd approach it.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>{site.email}</a>
-      {site.upwork && <a class="btn btn-ghost" href={site.upwork} rel="noopener" target="_blank">Hire me on Upwork ↗</a>}
+    <h1 class="page-title">Let’s <em>talk.</em></h1>
+  </section>
+
+  <div class="container">
+    <nav class="crumbs label" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+  </div>
+
+  <section class="container" style="padding-top:clamp(28px,4vw,56px)">
+    <div class="pill-row center">
+      <a class="pill pill--lg" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project <span class="arrow" aria-hidden="true">→</span></a>
+      {site.upwork && <a class="pill pill--lg" href={site.upwork} rel="noopener" target="_blank">Hire me on Upwork <span class="arrow" aria-hidden="true">→</span></a>}
+      <a class="pill pill--lg" href={`mailto:${site.email}`}>Write me a note <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="lead" style="margin:clamp(28px,4vw,48px) auto 0;text-align:center">Tell me about the business, what isn't working yet and your timeline, and I'll reply with how I'd approach it.</p>
+  </section>
+
+  <section class="container section">
+    <div class="clock-panel" data-tone="ink">
+      <PrismGraphic />
+      <div class="clocks">
+        <div>
+          <div class="clock-city"><h2>{site.location.split(',')[0]}</h2><span class="clock-time" data-clock="kano" aria-live="off">--:--</span></div>
+          <p class="clock-note">West Africa Time (UTC+1). Working remotely with clients in any time zone.</p>
+        </div>
+        <div>
+          <div class="clock-city"><h2 data-you-city>Your time</h2><span class="clock-time" data-clock="you" aria-live="off">--:--</span></div>
+          <p class="clock-note" data-offset>&nbsp;</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-lines">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </section>
 </Base>
+
+<script>
+  const fmt = (tz?: string) =>
+    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(new Date());
+  const kano = document.querySelector('[data-clock="kano"]');
+  const you = document.querySelector('[data-clock="you"]');
+  const city = document.querySelector('[data-you-city]');
+  const note = document.querySelector('[data-offset]');
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const place = zone.includes('/') ? zone.split('/').pop()!.replace(/_/g, ' ') : '';
+  if (city && place) city.textContent = place;
+  const diff = (-new Date().getTimezoneOffset() - 60) / 60;
+  if (note) {
+    const n = Math.abs(diff);
+    const unit = n === 1 ? 'hour' : 'hours';
+    note.textContent = diff === 0 ? 'The same time as Kano.' : `${n} ${unit} ${diff < 0 ? 'behind' : 'ahead of'} Kano.`;
+  }
+  const tick = () => {
+    if (kano) kano.textContent = fmt('Africa/Lagos');
+    if (you) you.textContent = fmt();
+  };
+  tick();
+  setInterval(tick, 15000);
+</script>

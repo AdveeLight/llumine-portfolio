@@ -10,6 +10,8 @@ cover: ""
 gallery: []
 order: 1
 featured: true
+category: "Brand identity"
+tone: "ink"
 published: true
 ---
 I started with discovery and positioning, which gave the brand a purpose and seven attributes: trusted, sophisticated, disciplined, strategic, timeless, institutional and confident. Those attributes became the test for every design decision.

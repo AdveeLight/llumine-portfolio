@@ -1,0 +1,16 @@
+---
+const steps = [
+  { t: 'Discover and position', p: 'I work out what the brand stands for, who it is for and where it should sit, then turn that into a purpose and a short set of attributes.' },
+  { t: 'Design the identity', p: "The mark, wordmark, colour and typography are tested against those attributes. If a choice can't be explained, it doesn't ship." },
+  { t: 'Build the system', p: 'Lockups, colour versions, clear space, minimum sizes and applications, documented so any team can use the brand consistently.' },
+];
+---
+<div class="process">
+  {steps.map((s, i) => (
+    <div class="step-row" data-reveal>
+      <span class="n">0{i + 1}</span>
+      <h3>{s.t}</h3>
+      <p>{s.p}</p>
+    </div>
+  ))}
+</div>

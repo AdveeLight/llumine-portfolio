@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../content/settings/site.json';
+import ProjectCard from './ProjectCard.astro';
+interface Props { mode?: 'compact' | 'full'; }
+const { mode = 'full' } = Astro.props;
+const projects = await getCollection('projects', (p) => p.data.published);
+const byId = new Map(projects.map((p) => [p.id, p]));
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const rows = site.services.map((s, i) => ({
+  ...s,
+  slug: slugify(s.title),
+  proof: (s.projects ?? []).map((id) => byId.get(id)).filter(Boolean).slice(0, 2),
+}));
+---
+{mode === 'compact' ? (
+  <div>
+    {rows.map((s) => (
+      <a class="svc-compact" href={`/services/#${s.slug}`} data-reveal>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+) : (
+  <div>
+    {rows.map((s, i) => (
+      <section class="svc" id={s.slug} data-reveal>
+        <div class="svc-text">
+          <span class="label svc-num">0{i + 1}</span>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <a class="pill pill--ghost" href={`mailto:${site.email}?subject=${encodeURIComponent(s.title + ' enquiry')}`}>Ask about this <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        {s.proof.length > 0 && (
+          <div class="svc-proof">
+            {s.proof.map((p, j) => <ProjectCard project={p!} index={j} small />)}
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+)}

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base title="Services" description="Brand strategy, logo and identity design, brand guidelines and UI/UX design from Llumine Studios." tone="violet" footerTone="cream">
+  <section class="container hero">
+    <h1>From strategy to identity to the <em>system</em> behind it.</h1>
+    <p class="lead">Every service is built around one idea: a brand should look the way it does for a reason you can explain.</p>
+    <div class="pill-row center">
+      <a class="pill" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="container section" style="padding-top:clamp(24px,4vw,56px)">
+    <span class="eyebrow">Our offerings, one designer</span>
+    <Services mode="full" />
+  </section>
+
+  <section class="container section" style="padding-top:0">
+    <div class="section-head"><h2>How <em>I work</em></h2></div>
+    <Process />
+  </section>
+
+  <CTA tone="orange" />
+</Base>

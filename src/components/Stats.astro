@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../content/settings/site.json';
+import { pad2 } from '../lib/helpers';
+const count = (await getCollection('projects', (p) => p.data.published)).length;
+const rows = site.stats.map((s) => ({ ...s, value: s.value.replace('{projects}', pad2(count)) }));
+---
+<div class="stats">
+  {rows.map((s) => (
+    <div class="stat" data-reveal>
+      <div class="stat-value">{s.value}</div>
+      <div><span class="stat-label">{s.label}</span><p class="stat-text">{s.text}</p></div>
+    </div>
+  ))}
+</div>

@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import PrismGraphic from '../../components/PrismGraphic.astro';
+import { panelTone } from '../../lib/helpers';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => p.data.published)).sort(
@@ -19,13 +21,16 @@ export async function getStaticPaths() {
 
 const { entry, prev, next } = Astro.props;
 const d = entry.data;
+const tone = d.tone;
 const { Content } = await render(entry);
-const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
-<Base title={d.title} description={d.summary} image={d.cover || undefined}>
-  <article class="container">
+<Base title={d.title} description={d.summary} image={d.cover || undefined} tone={tone} footerTone={tone === 'ink' ? 'cream' : 'ink'}>
+  <div class="container">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">{d.title}</li></ol>
+    </nav>
+
     <header class="case-head">
-      <p class="eyebrow"><a href="/work/" style="text-decoration:none">← All work</a></p>
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
       <dl class="meta">
@@ -41,22 +46,27 @@ const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toU
     <div class="cover">
       {d.cover
         ? <img src={d.cover} alt={`${d.title} brand identity`} width="1600" height="900" />
-        : <div class="placeholder" aria-hidden="true">{initials}</div>}
+        : (
+          <div class="panel" data-tone={panelTone(tone)} aria-hidden="true">
+            <PrismGraphic />
+            <p class="panel-word">{d.client}</p>
+          </div>
+        )}
     </div>
 
-    <div class="prose">
-      <h2>What I did</h2>
-      <Content />
+    <div class="case-body">
+      <div class="side"><span class="label muted">What I did</span></div>
+      <div class="main prose"><Content /></div>
     </div>
 
     {d.outcome && (
-      <div class="outcome"><strong>Outcome</strong><p>{d.outcome}</p></div>
+      <div class="outcome"><span class="label muted">Outcome</span><p>{d.outcome}</p></div>
     )}
 
     {d.gallery.length > 0 && (
       <div class="gallery">
         {d.gallery.map((g) => (
-          <figure>
+          <figure style="margin:0">
             <img src={g.image} alt={g.caption || `${d.title} detail`} loading="lazy" />
             {g.caption && <figcaption>{g.caption}</figcaption>}
           </figure>
@@ -65,9 +75,9 @@ const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toU
     )}
 
     <nav class="pager" aria-label="More projects">
-      {prev ? <a href={`/work/${prev.id}/`}><small>Previous</small>{prev.data.title}</a> : <span></span>}
-      {next ? <a class="next" href={`/work/${next.id}/`}><small>Next</small>{next.data.title}</a> : <span></span>}
+      {prev ? <a href={`/work/${prev.id}/`}><small>Previous</small><span class="t">{prev.data.title}</span></a> : <span></span>}
+      {next ? <a class="next" href={`/work/${next.id}/`}><small>Next</small><span class="t">{next.data.title}</span></a> : <span></span>}
     </nav>
-  </article>
-  <CTA />
+  </div>
+  <CTA tone={tone === 'orange' ? 'cream' : 'orange'} />
 </Base>

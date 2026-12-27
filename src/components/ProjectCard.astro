@@ -1,19 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { project: CollectionEntry<'projects'>; }
-const { project } = Astro.props;
+import { TILE_TONES } from '../lib/helpers';
+interface Props { project: CollectionEntry<'projects'>; index?: number; small?: boolean; showSummary?: boolean; }
+const { project, index = 0, small = false, showSummary = false } = Astro.props;
 const d = project.data;
 const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const tone = TILE_TONES[index % TILE_TONES.length];
 ---
-<a class="card" href={`/work/${project.id}/`}>
-  <div class="card-media">
+<a class={`tile${small ? ' tile--small' : ''}`} href={`/work/${project.id}/`} data-category={d.category || ''} data-reveal>
+  <div class="tile-media" data-tone={d.cover ? undefined : tone}>
     {d.cover
-      ? <img src={d.cover} alt={`${d.title} brand identity`} loading="lazy" width="800" height="600" />
-      : <div class="placeholder" aria-hidden="true">{initials}</div>}
+      ? <img src={d.cover} alt={`${d.title} brand identity`} loading="lazy" width="1200" height="900" />
+      : <span class="tile-initials" aria-hidden="true">{initials}</span>}
   </div>
-  <div class="card-body">
-    <span class="card-meta">{d.year} · {d.role}</span>
-    <h3>{d.title}</h3>
-    <p>{d.summary}</p>
+  <div class="tile-meta">
+    <h3 class="tile-title">{d.title}</h3>
+    <span class="tile-tag">{[d.category, d.year].filter(Boolean).join(' · ')}</span>
   </div>
+  {showSummary && <p class="tile-sum">{d.summary}</p>}
 </a>

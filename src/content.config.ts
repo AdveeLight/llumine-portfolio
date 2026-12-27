@@ -21,6 +21,10 @@ const projects = defineCollection({
     order: z.number().default(100),
     featured: z.boolean().default(false),
     published: z.boolean().default(true),
+    // Shown as a tag on tiles and used for the filter buttons on the Work page.
+    category: z.string().optional(),
+    // The colour field of this project's page.
+    tone: z.enum(['cream', 'ink', 'blue', 'violet', 'orange']).default('cream'),
   }),
 });
 

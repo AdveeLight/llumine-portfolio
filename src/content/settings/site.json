@@ -2,15 +2,88 @@
   "name": "Deuwel Yusuf",
   "studio": "Llumine Studios",
   "location": "Kano, Nigeria",
-  "headline": "Brand strategy, turned into identities that hold together.",
+  "headline": "Brand strategy, turned into *identities that hold together.*",
   "intro": "I'm Deuwel Yusuf. I help businesses work out who they are, then design the mark, type, colour and rules that keep that identity consistent everywhere it appears.",
   "email": "jonathanyusuf019@gmail.com",
   "upwork": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384",
   "ogImage": "",
   "services": [
-    { "title": "Brand strategy", "text": "Discovery, positioning, purpose and the attributes every design decision is tested against." },
-    { "title": "Logo and identity design", "text": "Marks, wordmarks, colour and typography, built as a system rather than a single logo." },
-    { "title": "Brand guidelines", "text": "Lockups, clear space, minimum sizes and usage rules, so any team can apply the brand correctly." },
-    { "title": "UI/UX design", "text": "Websites and apps that carry the brand through to the screen." }
-  ]
+    {
+      "title": "Brand strategy",
+      "text": "Discovery, positioning, purpose and the attributes every design decision is tested against.",
+      "projects": [
+        "atlas-yard-capital",
+        "euphoros-agrocorp-greentech"
+      ]
+    },
+    {
+      "title": "Logo and identity design",
+      "text": "Marks, wordmarks, colour and typography, built as a system rather than a single logo.",
+      "projects": [
+        "euphoros-agrocorp-greentech",
+        "exampqa"
+      ]
+    },
+    {
+      "title": "Brand guidelines",
+      "text": "Lockups, clear space, minimum sizes and usage rules, so any team can apply the brand correctly.",
+      "projects": [
+        "atlas-yard-capital",
+        "exampqa"
+      ]
+    },
+    {
+      "title": "UI/UX design",
+      "text": "Websites and apps that carry the brand through to the screen.",
+      "projects": []
+    }
+  ],
+  "portrait": "",
+  "heroVideo": {
+    "src": "",
+    "poster": ""
+  },
+  "closing": {
+    "heading": "Got a brand that needs a *reason* behind it?",
+    "text": "Tell me where it is now and where it needs to go. I'll tell you honestly how I'd approach it."
+  },
+  "clients": [
+    "Atlas Yard Capital",
+    "ExamPQA",
+    "Euphoros Agrocorp Greentech",
+    "Alate"
+  ],
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/a_d_vee/"
+    },
+    {
+      "label": "Upwork",
+      "url": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384"
+    }
+  ],
+  "stats": [
+    {
+      "value": "2024",
+      "label": "Studio founded",
+      "text": "Llumine Studios started in Kano, Nigeria."
+    },
+    {
+      "value": "08",
+      "label": "Industries",
+      "text": "Real estate, finance, agtech, edtech, fashion, beauty, events and broadcasting."
+    },
+    {
+      "value": "{projects}",
+      "label": "Brand projects shown",
+      "text": "Each one taken from strategy to a documented system."
+    },
+    {
+      "value": "Kano",
+      "label": "Based in Nigeria",
+      "text": "Working remotely with clients in any time zone."
+    }
+  ],
+  "footerHeading": "Let’s make your brand *make sense.*"
 }

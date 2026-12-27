@@ -1,18 +1,16 @@
 ---
 import site from '../content/settings/site.json';
-interface Props { heading?: string; text?: string; }
-const {
-  heading = 'Got a brand that needs to hold together?',
-  text = 'Tell me where it is now and where it needs to go. I will tell you honestly how I would approach it.',
-} = Astro.props;
+import { emphasize } from '../lib/helpers';
+interface Props { heading?: string; text?: string; tone?: string; }
+const { heading = site.closing.heading, text = site.closing.text, tone = 'orange' } = Astro.props;
 ---
-<section class="container section">
-  <div class="cta">
-    <h2>{heading}</h2>
-    <p>{text}</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>Email me</a>
-      <a class="btn btn-ghost" href="/work/">See the work</a>
+<section class="cta" data-tone={tone}>
+  <div class="container">
+    <h2 set:html={emphasize(heading)} data-reveal />
+    <p data-reveal>{text}</p>
+    <div class="pill-row center" data-reveal>
+      <a class="pill" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="pill pill--ghost" href="/work/">See the work</a>
     </div>
   </div>
 </section>

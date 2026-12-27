@@ -1,47 +1,47 @@
-/* Llumine design tokens. Change the look of the whole site from here. */
+/* Llumine design tokens. Change the look of the whole site from here.
+   The identity is being revised: cream is primary, ink is secondary, and the
+   other tones come from white light passing through a prism.
+   To change a page colour, edit its values below. Everything else follows. */
 :root {
+  /* Palette */
   --cream: #f7f3ea;
   --ink: #111111;
   --orange: #e8431a;
+  --blue: #2540f2;
+  --violet: #6a35e8;
 
+  /* Type */
+  --font-display: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Shape and layout */
+  --radius-media: 28px;
+  --radius-pill: 999px;
+  --gutter: clamp(20px, 3.5vw, 48px);
+  --max: 1600px;
+  --blur: 14px;
+
+  /* Defaults (cream) so anything outside a tone still works */
   --bg: var(--cream);
   --fg: var(--ink);
-  --muted: #5a554c;
-  --line: rgba(17, 17, 17, 0.14);
-  --card: #fffdf7;
-  --glass: rgba(255, 253, 247, 0.72);
-  --accent: var(--orange);
-  --accent-text: #b8310f; /* darker orange for small text on cream (passes contrast) */
-  --on-accent: #ffffff;
-  --blob-a: rgba(232, 67, 26, 0.16);
-  --blob-b: rgba(17, 17, 17, 0.06);
-
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
-  --radius: 18px;
-  --radius-sm: 10px;
-  --gutter: 20px;
-  --max: 1120px;
-  --blur: 14px;
-  --shadow: 0 1px 2px rgba(17, 17, 17, 0.05), 0 12px 32px -12px rgba(17, 17, 17, 0.18);
+  --muted: #444341;
+  --pill-bg: var(--ink);
+  --pill-fg: var(--cream);
+  --line: color-mix(in srgb, var(--fg) 22%, transparent);
+  --tint: color-mix(in srgb, var(--fg) 10%, transparent);
 }
 
-:root[data-theme='dark'] {
-  --bg: #0f0e0c;
-  --fg: #f4efe4;
-  --muted: #a8a298;
-  --line: rgba(244, 239, 228, 0.16);
-  --card: #181613;
-  --glass: rgba(24, 22, 19, 0.72);
-  --accent: #ff6a3d;
-  --accent-text: #ff7d55;
-  --on-accent: #111111;
-  --blob-a: rgba(255, 106, 61, 0.18);
-  --blob-b: rgba(244, 239, 228, 0.05);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -14px rgba(0, 0, 0, 0.7);
-}
+/* Page tones. Each sets a field colour, its text colour and a muted text colour
+   that still passes AA contrast (checked: see README). Pills invert the pair. */
+[data-tone='cream']  { --bg: var(--cream);  --fg: var(--ink);   --muted: #444341; --pill-bg: var(--ink);   --pill-fg: var(--cream); }
+[data-tone='ink']    { --bg: var(--ink);    --fg: var(--cream); --muted: #c4c1ba; --pill-bg: var(--cream); --pill-fg: var(--ink); }
+[data-tone='orange'] { --bg: var(--orange); --fg: var(--ink);   --muted: var(--ink); --pill-bg: var(--ink);   --pill-fg: var(--orange); }
+[data-tone='blue']   { --bg: var(--blue);   --fg: var(--cream); --muted: #e2e1eb; --pill-bg: var(--cream); --pill-fg: var(--blue); }
+[data-tone='violet'] { --bg: var(--violet); --fg: var(--cream); --muted: #e9e0ea; --pill-bg: var(--cream); --pill-fg: var(--violet); }
 
-@media (min-width: 720px) {
-  :root { --gutter: 32px; }
+[data-tone] {
+  background: var(--bg);
+  color: var(--fg);
+  --line: color-mix(in srgb, var(--fg) 22%, transparent);
+  --tint: color-mix(in srgb, var(--fg) 10%, transparent);
 }

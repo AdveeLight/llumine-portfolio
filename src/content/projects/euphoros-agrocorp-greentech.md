@@ -10,6 +10,8 @@ cover: ""
 gallery: []
 order: 3
 featured: true
+category: "Brand identity"
+tone: "violet"
 published: true
 ---
 I shaped the brand around three ideas from the brief: sustainability, innovation and empowerment.

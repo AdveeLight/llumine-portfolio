@@ -10,6 +10,8 @@ cover: ""
 gallery: []
 order: 2
 featured: true
+category: "Brand identity"
+tone: "blue"
 published: true
 ---
 I ran the strategy session and defined the brand's purpose, vision, mission, six brand words (trustworthy, professional, empowering, modern, reliable and accessible) and an audience persona of an accounting student preparing for her final exams.
