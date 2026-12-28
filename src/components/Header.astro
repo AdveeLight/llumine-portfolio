@@ -5,12 +5,22 @@ import site from '../content/settings/site.json';
 const path = Astro.url.pathname;
 const is = (href: string) => path === href || path.startsWith(href);
 
-// If you add public/logo.svg it replaces the text wordmark. It will take the
-// page text colour when the SVG uses fill="currentColor".
-let logo = '';
+// public/logo.svg (single colour) is drawn once as a symbol and reused, so it takes
+// the page text colour. Without the file the header shows a text wordmark.
+let logoPath = '';
+let logoBox = '';
+let logoW = 0;
+const LOGO_H = 24;
 try {
-  if (existsSync('public/logo.svg')) logo = readFileSync('public/logo.svg', 'utf8');
+  if (existsSync('public/logo.svg')) {
+    const svg = readFileSync('public/logo.svg', 'utf8');
+    logoBox = svg.match(/viewBox="([^"]+)"/)?.[1] ?? '';
+    logoPath = svg.match(/ d="([^"]+)"/)?.[1] ?? '';
+    const [, , w, h] = logoBox.split(/\s+/).map(Number);
+    if (w && h) logoW = Math.round((LOGO_H * w) / h);
+  }
 } catch {}
+const hasLogo = Boolean(logoPath && logoBox && logoW);
 
 const left = [
   { href: '/work/', label: 'Work' },
@@ -20,13 +30,14 @@ const left = [
 const all = [...left, { href: '/contact/', label: 'Contact' }];
 ---
 <header class="site-header">
+  {hasLogo && <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brand-logo" viewBox={logoBox}><path fill="currentColor" fill-rule="evenodd" d={logoPath} /></symbol></svg>}
   <div class="container nav">
     <nav class="nav-left" aria-label="Main">
       {left.map((l) => <a class="npill" href={l.href} aria-current={is(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
 
     <a class="brand" href="/" aria-label={`${site.studio}, home`}>
-      {logo ? <Fragment set:html={logo} /> : <span>Llumine</span>}
+      {hasLogo ? <svg class="brand-logo" width={logoW} height={LOGO_H} viewBox={logoBox} role="img" aria-label="Llumine"><use href="#brand-logo" /></svg> : <span>Llumine</span>}
     </a>
 
     <div class="nav-right">
@@ -39,7 +50,7 @@ const all = [...left, { href: '/contact/', label: 'Contact' }];
 
   <div class="menu" id="menu" hidden>
     <div class="menu-top">
-      <span class="brand" style="justify-self:start">{logo ? <Fragment set:html={logo} /> : <span>Llumine</span>}</span>
+      <span class="brand" style="justify-self:start">{hasLogo ? <svg class="brand-logo" width={logoW} height={LOGO_H} viewBox={logoBox} role="img" aria-label="Llumine"><use href="#brand-logo" /></svg> : <span>Llumine</span>}</span>
       <button class="npill menu-btn" style="display:inline-flex" type="button" data-menu-close>Close</button>
     </div>
     <nav class="menu-links" aria-label="Mobile">

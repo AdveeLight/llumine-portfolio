@@ -6,7 +6,7 @@
   "intro": "I'm Deuwel Yusuf. I help businesses work out who they are, then design the mark, type, colour and rules that keep that identity consistent everywhere it appears.",
   "email": "jonathanyusuf019@gmail.com",
   "upwork": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384",
-  "ogImage": "",
+  "ogImage": "/og.png",
   "services": [
     {
       "title": "Brand strategy",
@@ -38,7 +38,7 @@
       "projects": []
     }
   ],
-  "portrait": "",
+  "portrait": "/uploads/portrait.jpg",
   "heroVideo": {
     "src": "",
     "poster": ""

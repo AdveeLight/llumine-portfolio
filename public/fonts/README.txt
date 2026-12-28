@@ -1,4 +1,5 @@
-Put your Helvetica Now Display web font files (.woff2) in this folder, named exactly:
+Put your Helvetica Now Display font files in this folder. .woff2 is preferred; .otf also works.
+Name them exactly (the extension can be .woff2 or .otf):
 
   HelveticaNowDisplay-Light.woff2       (optional)
   HelveticaNowDisplay-Regular.woff2

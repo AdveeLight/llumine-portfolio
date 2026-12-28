@@ -51,7 +51,23 @@ collections:
         required: false
         options: ["Brand identity", "Brand strategy", "Brand guidelines", "UI/UX", "Other"]
         hint: "Shown as a tag, and used for the filter buttons on the Work page."
-      - label: Page colour
+      - label: Brand colour
+        name: brandColor
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: "The client's main brand colour. It becomes this page's background, and the text colour is chosen automatically so it stays readable. Use a 6-digit hex like #1f3d2b."
+      - label: Text colour on the brand colour
+        name: textMode
+        widget: select
+        default: auto
+        options:
+          - { label: Automatic (recommended), value: auto }
+          - { label: Always light, value: light }
+          - { label: Always dark, value: dark }
+        hint: "Only change this if the automatic choice looks wrong."
+      - label: Page colour (preset)
         name: tone
         widget: select
         default: cream
@@ -61,7 +77,88 @@ collections:
           - { label: Blue, value: blue }
           - { label: Violet, value: violet }
           - { label: Orange, value: orange }
-        hint: "The colour of this project's page."
+        hint: "Only used when no brand colour is set."
+      - { label: Page headline, name: headline, widget: string, required: false, hint: "Optional big headline, for example Introducing Iru. Leave empty to use the title. Put *asterisks* around italic words." }
+      - { label: Logo, name: logo, widget: image, required: false, hint: "Optional. Shown large at the top instead of a text headline. Upload the version that reads on the brand colour (SVG or PNG)." }
+      - label: Case study sections
+        name: sections
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.type}}: {{fields.label}}{{fields.heading}}{{fields.title}}{{fields.text}}"
+        hint: "Build the page block by block, in the order you add them. Drag to reorder."
+        types:
+          - label: Big statement
+            name: statement
+            widget: object
+            fields:
+              - { label: Small label, name: label, widget: string, required: false, hint: "For example The challenge" }
+              - { label: Statement, name: text, widget: text, hint: "One or two sentences. *Asterisks* make a word italic." }
+          - label: Text
+            name: text
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: Text, name: body, widget: text, hint: "Leave a blank line between paragraphs." }
+          - label: Image or video
+            name: media
+            widget: object
+            fields:
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Image description, name: alt, widget: string, required: false, hint: "One line for screen readers. Leave empty for purely decorative images." }
+              - { label: Video file (MP4), name: video, widget: file, required: false, hint: "Optional. Short silent loop, under 15 MB. The image above is used as its poster." }
+              - { label: Caption, name: caption, widget: string, required: false }
+              - { label: Width, name: size, widget: select, required: false, options: [{ label: Full width, value: full }, { label: Narrower and centred, value: inset }] }
+              - { label: Shape, name: ratio, widget: select, required: false, options: [{ label: Natural, value: natural }, { label: Wide 16:9, value: wide }, { label: Square, value: square }, { label: Tall 4:5, value: tall }] }
+              - { label: Panel colour behind the image, name: background, widget: color, required: false, allowInput: true, hint: "Optional. Good for logos on a flat brand colour." }
+          - label: Image group
+            name: gallery
+            widget: object
+            fields:
+              - { label: Layout, name: layout, widget: select, default: two, options: [{ label: Two side by side, value: two }, { label: Three in a row, value: three }, { label: Collage (big middle), value: collage }] }
+              - label: Images
+                name: images
+                widget: list
+                fields:
+                  - { label: Image, name: image, widget: image }
+                  - { label: Image description, name: alt, widget: string, required: false }
+                  - { label: Caption, name: caption, widget: string, required: false }
+                  - { label: Panel colour, name: background, widget: color, required: false, allowInput: true }
+          - label: Giant words
+            name: poster
+            widget: object
+            fields:
+              - { label: Words (one per line), name: words, widget: text, hint: "For example the brand attributes. One word or short phrase per line." }
+          - label: Colour palette
+            name: palette
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string, required: false }
+              - label: Colours
+                name: colors
+                widget: list
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Colour, name: hex, widget: color, allowInput: true, enableAlpha: false }
+                  - { label: Note, name: note, widget: string, required: false }
+          - label: Client quote
+            name: quote
+            widget: object
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+              - { label: Role and company, name: role, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
+      - label: My role (lists at the end)
+        name: roles
+        widget: list
+        required: false
+        fields:
+          - { label: Group, name: group, widget: string, hint: "For example Strategy, Identity, Digital" }
+          - label: Items
+            name: items
+            widget: list
+            field: { label: Item, name: item, widget: string }
       - { label: Order, name: order, widget: number, value_type: int, default: 100, hint: "Lower numbers appear first." }
       - { label: Show on home page, name: featured, widget: boolean, default: false }
       - { label: Published, name: published, widget: boolean, default: true, hint: "Turn off to hide a project without deleting it." }

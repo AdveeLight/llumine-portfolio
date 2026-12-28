@@ -3,7 +3,9 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import PrismGraphic from '../../components/PrismGraphic.astro';
-import { panelTone } from '../../lib/helpers';
+import CaseSection from '../../components/CaseSection.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { brandTheme, hexOk, panelTone, emphasize } from '../../lib/helpers';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => p.data.published)).sort(
@@ -13,25 +15,54 @@ export async function getStaticPaths() {
     params: { slug: entry.id },
     props: {
       entry,
-      prev: i > 0 ? projects[i - 1] : undefined,
-      next: i < projects.length - 1 ? projects[i + 1] : undefined,
+      // The next two projects, wrapping round to the start.
+      related: projects.length > 1
+        ? Array.from({ length: Math.min(2, projects.length - 1) }, (_, k) => projects[(i + 1 + k) % projects.length])
+        : [],
     },
   }));
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, related } = Astro.props;
 const d = entry.data;
-const tone = d.tone;
 const { Content } = await render(entry);
+const hasBody = Boolean(entry.body && entry.body.trim());
+
+// Page colour: the client's brand colour if given, otherwise the preset tone.
+let theme;
+if (d.brandColor) {
+  if (hexOk(d.brandColor)) {
+    theme = brandTheme(d.brandColor, d.textMode);
+    if (theme.ratio < 4.5) {
+      console.warn(`[contrast] ${entry.id}: brand colour ${d.brandColor} gives text contrast ${theme.ratio.toFixed(2)}:1, below 4.5:1. Try "Text colour" light or dark, or a slightly lighter or darker brand colour.`);
+    }
+  } else {
+    console.warn(`[colour] ${entry.id}: "${d.brandColor}" is not a 6-digit hex like #1a2b3c. Using the preset page colour instead.`);
+  }
+}
+const tone = d.tone;
+const footerTone = theme ? (theme.isDark ? 'cream' : 'ink') : tone === 'ink' ? 'cream' : 'ink';
+const ctaTone = theme ? (theme.orangeish ? 'cream' : 'orange') : tone === 'orange' ? 'cream' : 'orange';
+const panel = theme ? (theme.isDark ? 'cream' : 'ink') : panelTone(tone);
 ---
-<Base title={d.title} description={d.summary} image={d.cover || undefined} tone={tone} footerTone={tone === 'ink' ? 'cream' : 'ink'}>
+<Base title={d.title} description={d.summary} image={d.cover || undefined} tone={tone} theme={theme} footerTone={footerTone}>
   <div class="container">
     <nav class="crumbs label" aria-label="Breadcrumb">
       <ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">{d.title}</li></ol>
     </nav>
 
-    <header class="case-head">
-      <h1>{d.title}</h1>
+    {d.logo ? (
+      <header class="case-hero-logo">
+        <h1 class="visually-hidden">{d.headline || d.title}</h1>
+        <img src={d.logo} alt={`${d.client} logo`} />
+      </header>
+    ) : (
+      <header class="case-head">
+        <h1 set:html={emphasize(d.headline || d.title)} />
+      </header>
+    )}
+
+    <div class="case-head" style="padding-top:0">
       <p class="lead">{d.summary}</p>
       <dl class="meta">
         <div><dt>Client</dt><dd>{d.client}</dd></div>
@@ -41,23 +72,27 @@ const { Content } = await render(entry);
           <div><dt>Link</dt><dd><a href={d.link} rel="noopener" target="_blank">View project ↗</a></dd></div>
         )}
       </dl>
-    </header>
+    </div>
 
     <div class="cover">
       {d.cover
         ? <img src={d.cover} alt={`${d.title} brand identity`} width="1600" height="900" />
         : (
-          <div class="panel" data-tone={panelTone(tone)} aria-hidden="true">
+          <div class="panel" data-tone={panel} aria-hidden="true">
             <PrismGraphic />
             <p class="panel-word">{d.client}</p>
           </div>
         )}
     </div>
 
-    <div class="case-body">
-      <div class="side"><span class="label muted">What I did</span></div>
-      <div class="main prose"><Content /></div>
-    </div>
+    {hasBody && (
+      <div class="case-body">
+        <div class="side"><span class="label muted">What I did</span></div>
+        <div class="main prose"><Content /></div>
+      </div>
+    )}
+
+    {d.sections.map((s) => <CaseSection s={s} />)}
 
     {d.outcome && (
       <div class="outcome"><span class="label muted">Outcome</span><p>{d.outcome}</p></div>
@@ -74,10 +109,31 @@ const { Content } = await render(entry);
       </div>
     )}
 
-    <nav class="pager" aria-label="More projects">
-      {prev ? <a href={`/work/${prev.id}/`}><small>Previous</small><span class="t">{prev.data.title}</span></a> : <span></span>}
-      {next ? <a class="next" href={`/work/${next.id}/`}><small>Next</small><span class="t">{next.data.title}</span></a> : <span></span>}
-    </nav>
+    {d.link && (
+      <div class="pill-row center" style="padding-block:clamp(24px,4vw,56px)">
+        <a class="pill" href={d.link} rel="noopener" target="_blank">Visit the project <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    )}
+
+    {d.roles.length > 0 && (
+      <>
+        <h2 class="roles-title">My <em>role</em></h2>
+        <div class="roles">
+          {d.roles.map((r) => (
+            <div><h3>{r.group}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {related.length > 0 && (
+      <section class="related" aria-label="More work">
+        <div class="section-head"><h2>More <em>work</em></h2><a class="pill pill--ghost" href="/work/">All work <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="tile-grid">
+          {related.map((p, i) => <ProjectCard project={p} index={i} />)}
+        </div>
+      </section>
+    )}
   </div>
-  <CTA tone={tone === 'orange' ? 'cream' : 'orange'} />
+  <CTA tone={ctaTone} />
 </Base>

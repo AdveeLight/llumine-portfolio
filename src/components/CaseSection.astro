@@ -1,0 +1,83 @@
+---
+// Renders one block of a case study. Blocks are added in the editor under
+// "Case study sections" and appear in the order you give them.
+import type { CollectionEntry } from 'astro:content';
+import VideoPanel from './VideoPanel.astro';
+import { emphasize, hexOk, readableOn } from '../lib/helpers';
+
+interface Props { s: CollectionEntry<'projects'>['data']['sections'][number]; }
+const { s } = Astro.props;
+const paras = (v?: string) => (v ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const bg = (v?: string) => (hexOk(v) ? v : undefined);
+const ratio = s.ratio && s.ratio !== 'natural' ? ` r-${s.ratio}` : '';
+---
+{s.type === 'statement' && s.text && (
+  <section class="sec sec-statement" data-reveal>
+    <span class="label muted">{s.label}</span>
+    <p set:html={emphasize(s.text)} />
+  </section>
+)}
+
+{s.type === 'text' && s.body && (
+  <section class="sec case-body" data-reveal>
+    <div class="side">{s.heading && <h3>{s.heading}</h3>}</div>
+    <div class="main prose">{paras(s.body).map((p) => <p set:html={emphasize(p)} />)}</div>
+  </section>
+)}
+
+{s.type === 'media' && (s.image || s.video) && (
+  <section class={`sec sec-media${s.size === 'inset' ? ' inset' : ''}`} data-reveal>
+    {s.video
+      ? <VideoPanel src={s.video} poster={s.poster || s.image} label={s.alt || 'Project video'} ratio={s.ratio && s.ratio !== 'natural' ? s.ratio : 'wide'} />
+      : bg(s.background)
+        ? <div class={`media-bg${ratio}`} style={`background:${s.background};color:${readableOn(s.background!)}`}><img src={s.image} alt={s.alt ?? ''} loading="lazy" /></div>
+        : <img class={`media-img${ratio}`} src={s.image} alt={s.alt ?? ''} loading="lazy" />}
+    {s.caption && <p class="media-cap">{s.caption}</p>}
+  </section>
+)}
+
+{s.type === 'gallery' && s.images && s.images.length > 0 && (
+  <section class={`sec sec-gallery g-${s.layout ?? 'two'}`} data-reveal>
+    {s.images.map((g) => (
+      <figure>
+        {bg(g.background)
+          ? <div class="media-bg" style={`background:${g.background}`}><img src={g.image} alt={g.alt ?? ''} loading="lazy" /></div>
+          : <img src={g.image} alt={g.alt ?? ''} loading="lazy" />}
+        {g.caption && <figcaption class="media-cap">{g.caption}</figcaption>}
+      </figure>
+    ))}
+  </section>
+)}
+
+{s.type === 'poster' && s.words && (
+  <section class="sec sec-poster" data-reveal aria-label={s.words.replace(/\n+/g, ', ')}>
+    {s.words.split(/\n+/).filter(Boolean).map((w) => <span aria-hidden="true">{w}</span>)}
+  </section>
+)}
+
+{s.type === 'palette' && s.colors && s.colors.length > 0 && (
+  <section class="sec sec-palette" data-reveal>
+    {s.title && <h3>{s.title}</h3>}
+    <div class="swatches">
+      {s.colors.filter((c) => hexOk(c.hex)).map((c) => (
+        <div class="swatch" style={`background:${c.hex};color:${readableOn(c.hex)}`}>
+          <strong>{c.name}</strong>
+          <span>{c.hex.toUpperCase()}</span>
+          {c.note && <small>{c.note}</small>}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+{s.type === 'quote' && s.quote && (
+  <section class="sec">
+    <figure class="testimonial" style="margin:0" data-reveal>
+      <blockquote>“{s.quote}”</blockquote>
+      <figcaption class="quote-by">
+        {s.photo && <img src={s.photo} alt="" width="56" height="56" loading="lazy" />}
+        <span class="label">{s.name}{s.role ? `, ${s.role}` : ''}</span>
+      </figcaption>
+    </figure>
+  </section>
+)}
