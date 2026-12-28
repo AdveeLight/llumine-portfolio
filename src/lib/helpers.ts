@@ -94,3 +94,16 @@ export function brandTheme(bg: string, mode: 'auto' | 'light' | 'dark' = 'auto')
 export type BrandTheme = ReturnType<typeof brandTheme>;
 export const themeStyle = (t: BrandTheme) =>
   `--bg:${t.bg};--fg:${t.fg};--muted:${t.muted};--pill-bg:${t.pillBg};--pill-fg:${t.pillFg};`;
+
+/** Column spans (out of 6) for the Work grid: first four tiles 2-up, then 3-up. Few projects stay 3-up. */
+export function workSpans(n: number): number[] {
+  if (n <= 3) return Array(n).fill(2);
+  const out: number[] = [];
+  for (let i = 0; i < Math.min(4, n); i++) out.push(3);
+  const r = n - 4;
+  const full = r - (r % 3);
+  for (let i = 0; i < full; i++) out.push(2);
+  if (r % 3 === 1) out.push(6);
+  if (r % 3 === 2) out.push(3, 3);
+  return out;
+}

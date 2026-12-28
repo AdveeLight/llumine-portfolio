@@ -1,13 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { TILE_TONES } from '../lib/helpers';
-interface Props { project: CollectionEntry<'projects'>; index?: number; small?: boolean; showSummary?: boolean; }
-const { project, index = 0, small = false, showSummary = false } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; index?: number; small?: boolean; showSummary?: boolean; span?: number; }
+const { project, index = 0, small = false, showSummary = false, span } = Astro.props;
 const d = project.data;
 const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const tone = TILE_TONES[index % TILE_TONES.length];
 ---
-<a class={`tile${small ? ' tile--small' : ''}`} href={`/work/${project.id}/`} data-category={d.category || ''} data-reveal>
+<a class={`tile${small ? ' tile--small' : ''}`} href={`/work/${project.id}/`} data-category={d.category || ''} data-span={span} data-reveal>
   <div class="tile-media" data-tone={d.cover ? undefined : tone}>
     {d.cover
       ? <img src={d.cover} alt={`${d.title} brand identity`} loading="lazy" width="1200" height="900" />

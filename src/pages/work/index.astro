@@ -2,42 +2,83 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import CTA from '../../components/CTA.astro';
+import { readLogo } from '../../lib/logo';
+import { workSpans } from '../../lib/helpers';
 
 const projects = (await getCollection('projects', (p) => p.data.published)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const categories = [...new Set(projects.map((p) => p.data.category).filter(Boolean))] as string[];
+const spans = workSpans(projects.length);
+const logo = readLogo();
 ---
-<Base title="Work" description="Brand strategy and identity projects by Deuwel Yusuf of Llumine Studios." tone="ink" footerTone="cream">
-  <section class="container hero hero--left">
-    <h1 class="page-title">Work</h1>
-    <p class="lead" style="margin-top:clamp(20px,3vw,40px)">Each project starts with strategy and ends with a system the client can use without me.</p>
-  </section>
+<Base title="Work" description="Brand strategy and identity projects by Deuwel Yusuf of Llumine Studios." tone="cream" footerTone="ink">
+  <div class="container">
+    <h1 class="visually-hidden">Work: selected brand projects</h1>
+    {logo
+      ? <svg class="giant-logo" viewBox={logo.box} aria-hidden="true" focusable="false"><use href="#brand-logo" /></svg>
+      : <p class="giant-logo giant-text" aria-hidden="true">Llumine</p>}
 
-  <section class="container section" style="padding-top:clamp(16px,3vw,40px)">
-    {categories.length > 1 && (
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="chip" type="button" data-filter="" aria-pressed="true">All</button>
-        {categories.map((c) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+    <div class="work-bar">
+      <div class="work-filters" role="group" aria-label="Filter projects">
+        {categories.length > 0 && <span class="label muted">Filter</span>}
+        {categories.length > 0 && <button class="npill" type="button" data-filter="" aria-pressed="true">All</button>}
+        {categories.map((c) => <button class="npill" type="button" data-filter={c} aria-pressed="false">{c}</button>)}
       </div>
-    )}
+      <div class="work-filters" role="group" aria-label="Change view">
+        <span class="label muted">View</span>
+        <button class="npill" type="button" data-view="grid" aria-pressed="true">Grid</button>
+        <button class="npill" type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+
+    <p class="work-intro">Brand identities built from strategy first, each one documented so it holds together after the project ends.</p>
+
     {projects.length === 0
       ? <p class="muted">Projects are being added. Check back soon.</p>
-      : <div class="tile-grid" id="grid" data-cols={projects.length === 3 ? 3 : 2}>{projects.map((p, i) => <ProjectCard project={p} index={i} showSummary />)}</div>}
-  </section>
+      : (
+        <div class="tile-grid tile-grid--work" id="grid" data-view="grid">
+          {projects.map((p, i) => <ProjectCard project={p} index={i} span={spans[i]} />)}
+        </div>
+      )}
 
-  <CTA tone="orange" />
+    <section class="work-close">
+      <p>Every project here began with one question: why should this brand look the way it does? If you have a brand that needs an answer, I'd like to hear about it.</p>
+      <a class="pill" href="/services/">View my services <span class="arrow" aria-hidden="true">→</span></a>
+    </section>
+  </div>
 </Base>
 
 <script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const tiles = document.querySelectorAll<HTMLElement>('#grid .tile');
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter || '';
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      tiles.forEach((t) => { t.hidden = f !== '' && t.dataset.category !== f; });
-    });
-  });
+  const grid = document.getElementById('grid');
+  const tiles = grid ? Array.from(grid.querySelectorAll<HTMLElement>('.tile')) : [];
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const views = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+
+  // Same rule as workSpans() in src/lib/helpers.ts.
+  const spansFor = (n: number) => {
+    if (n <= 3) return Array(n).fill(2);
+    const out: number[] = [];
+    for (let i = 0; i < Math.min(4, n); i++) out.push(3);
+    const r = n - 4, full = r - (r % 3);
+    for (let i = 0; i < full; i++) out.push(2);
+    if (r % 3 === 1) out.push(6);
+    if (r % 3 === 2) out.push(3, 3);
+    return out;
+  };
+  const relayout = () => {
+    const visible = tiles.filter((t) => !t.hidden);
+    const s = spansFor(visible.length);
+    visible.forEach((t, i) => t.setAttribute('data-span', String(s[i])));
+  };
+  filters.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter || '';
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    tiles.forEach((t) => { t.hidden = f !== '' && t.dataset.category !== f; });
+    relayout();
+  }));
+  views.forEach((btn) => btn.addEventListener('click', () => {
+    views.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    grid?.setAttribute('data-view', btn.dataset.view || 'grid');
+  }));
 </script>
