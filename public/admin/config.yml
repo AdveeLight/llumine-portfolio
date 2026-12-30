@@ -3,9 +3,9 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/llumine-portfolio   # <- change after you create the repo
+  repo: Adveelight/llumine-portfolio
   branch: main
-  base_url: https://YOUR-AUTH-WORKER.workers.dev   # <- the OAuth helper from README step 8
+  base_url: https://sveltia-cms-auth.deuwel.workers.dev
 
 # Uncomment while testing on your own computer (run `npm run cms` in a second terminal).
 # local_backend: true
