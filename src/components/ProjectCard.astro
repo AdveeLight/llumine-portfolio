@@ -1,11 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { TILE_TONES } from '../lib/helpers';
-interface Props { project: CollectionEntry<'projects'>; index?: number; small?: boolean; showSummary?: boolean; span?: number; }
-const { project, index = 0, small = false, showSummary = false, span } = Astro.props;
+interface Props { project: CollectionEntry<'projects'>; index?: number; small?: boolean; showSummary?: boolean; span?: number; tones?: string[]; }
+const { project, index = 0, small = false, showSummary = false, span, tones = TILE_TONES } = Astro.props;
 const d = project.data;
 const initials = d.client.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-const tone = TILE_TONES[index % TILE_TONES.length];
+const seed = [...project.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+const tone = tones[seed % tones.length];
 ---
 <a class={`tile${small ? ' tile--small' : ''}`} href={`/work/${project.id}/`} data-category={d.category || ''} data-span={span} data-reveal>
   <div class="tile-media" data-tone={d.cover ? undefined : tone}>

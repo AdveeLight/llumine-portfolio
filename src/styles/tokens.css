@@ -1,14 +1,15 @@
 /* Llumine design tokens. Change the look of the whole site from here.
-   The identity is being revised: cream is primary, ink is secondary, and the
-   other tones come from white light passing through a prism.
-   To change a page colour, edit its values below. Everything else follows. */
+   Palette and type come from the Llumine Studios identity file:
+   Charcoal #292929 and Soft White #F4F1EB (primary), Blue Violet #7165C7,
+   Warm Gold #D2B477 and Muted Violet #AAA6BC (accents).
+   Each page sits on one colour field; pills invert the pair. */
 :root {
   /* Palette */
-  --cream: #f7f3ea;
-  --ink: #111111;
-  --orange: #e8431a;
-  --blue: #2540f2;
-  --violet: #6a35e8;
+  --cream: #f4f1eb;
+  --ink: #292929;
+  --gold: #d2b477;
+  --lilac: #aaa6bc;
+  --violet: #7165c7;
 
   /* Type */
   --font-display: 'Instrument Serif', 'Times New Roman', Georgia, serif;
@@ -24,7 +25,7 @@
   /* Defaults (cream) so anything outside a tone still works */
   --bg: var(--cream);
   --fg: var(--ink);
-  --muted: #444341;
+  --muted: #4a4845;
   --pill-bg: var(--ink);
   --pill-fg: var(--cream);
   --line: color-mix(in srgb, var(--fg) 22%, transparent);
@@ -33,11 +34,12 @@
 
 /* Page tones. Each sets a field colour, its text colour and a muted text colour
    that still passes AA contrast (checked: see README). Pills invert the pair. */
-[data-tone='cream']  { --bg: var(--cream);  --fg: var(--ink);   --muted: #444341; --pill-bg: var(--ink);   --pill-fg: var(--cream); }
-[data-tone='ink']    { --bg: var(--ink);    --fg: var(--cream); --muted: #c4c1ba; --pill-bg: var(--cream); --pill-fg: var(--ink); }
-[data-tone='orange'] { --bg: var(--orange); --fg: var(--ink);   --muted: var(--ink); --pill-bg: var(--ink);   --pill-fg: var(--orange); }
-[data-tone='blue']   { --bg: var(--blue);   --fg: var(--cream); --muted: #e2e1eb; --pill-bg: var(--cream); --pill-fg: var(--blue); }
-[data-tone='violet'] { --bg: var(--violet); --fg: var(--cream); --muted: #e9e0ea; --pill-bg: var(--cream); --pill-fg: var(--violet); }
+[data-tone='cream']  { --bg: var(--cream);  --fg: var(--ink);   --muted: #4a4845; --pill-bg: var(--ink);   --pill-fg: var(--cream); }
+[data-tone='ink']    { --bg: var(--ink);    --fg: var(--cream); --muted: #c9c6bf; --pill-bg: var(--cream); --pill-fg: var(--ink); }
+[data-tone='gold']   { --bg: var(--gold);   --fg: var(--ink);   --muted: var(--ink); --pill-bg: var(--ink);   --pill-fg: var(--gold); }
+[data-tone='lilac']  { --bg: var(--lilac);  --fg: var(--ink);   --muted: var(--ink); --pill-bg: var(--ink);   --pill-fg: var(--lilac); }
+/* Violet needs pure white for text: cream on #7165C7 is 4.2:1, white is 4.8:1 (AA). */
+[data-tone='violet'] { --bg: var(--violet); --fg: #ffffff;      --muted: #ffffff;    --pill-bg: #ffffff;       --pill-fg: var(--violet); }
 
 [data-tone] {
   background: var(--bg);

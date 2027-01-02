@@ -1,6 +1,6 @@
 ---
-title: "Euphoros Agrocorp Greentech"
-client: "Euphoros Agrocorp Greentech"
+title: "Euphoros Agrocorp GreenTech"
+client: "Euphoros Agrocorp GreenTech"
 year: "2025"
 role: "Brand Strategist, Logo and Identity Designer"
 link: ""
@@ -11,7 +11,7 @@ gallery: []
 order: 3
 featured: true
 category: "Brand identity"
-tone: "violet"
+tone: "gold"
 published: true
 ---
 I shaped the brand around three ideas from the brief: sustainability, innovation and empowerment.

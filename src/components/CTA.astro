@@ -2,7 +2,7 @@
 import site from '../content/settings/site.json';
 import { emphasize } from '../lib/helpers';
 interface Props { heading?: string; text?: string; tone?: string; }
-const { heading = site.closing.heading, text = site.closing.text, tone = 'orange' } = Astro.props;
+const { heading = site.closing.heading, text = site.closing.text, tone = 'gold' } = Astro.props;
 ---
 <section class="cta" data-tone={tone}>
   <div class="container">

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PrismGraphic from '../components/PrismGraphic.astro';
+import Bands from '../components/Bands.astro';
 import Process from '../components/Process.astro';
 import Stats from '../components/Stats.astro';
 import CTA from '../components/CTA.astro';
@@ -8,11 +8,11 @@ import site from '../content/settings/site.json';
 
 const industries = ['Real estate', 'Finance', 'Agtech', 'Edtech', 'Fashion', 'Beauty', 'Events', 'Broadcasting'];
 ---
-<Base title="About" description="Deuwel Yusuf, brand strategist and identity designer, founder of Llumine Studios in Kano, Nigeria." tone="blue" footerTone="ink">
+<Base title="About" description="Llumine Studios is an independent, strategy-led creative studio in Kano, Nigeria. We help startups discover what makes them distinctive and communicate it with clarity." tone="lilac" footerTone="ink">
   <section class="container hero">
-    <h1>Strategy-led <em>brand designer.</em></h1>
+    <h1>Strategy-led <em>creative studio.</em></h1>
     <p class="lead" style="max-width:34em">
-      I'm Deuwel Yusuf, a brand strategist and identity designer based in {site.location}. I run {site.studio}, a studio focused on brand strategy, logo design, visual identity systems and creative direction, and I've done so since 2024.
+      Llumine Studios is an independent, strategy-led creative studio. We help startups discover what makes them distinctive and communicate it with clarity. Our method: Discover, Understand, Define, Express, Implement, Establish.
     </p>
   </section>
 
@@ -21,14 +21,15 @@ const industries = ['Real estate', 'Finance', 'Agtech', 'Edtech', 'Fashion', 'Be
       <div class="a" data-reveal>
         <div class="portrait" data-tone="ink">
           {site.portrait
-            ? <img src={site.portrait} alt={`Portrait of ${site.name}`} loading="lazy" width="800" height="1000" />
-            : <PrismGraphic />}
+            ? <img src={site.portrait} alt={`Portrait of ${site.name}, founder of ${site.studio}`} loading="lazy" width="800" height="1000" />
+            : <Bands />}
         </div>
       </div>
       <div class="b prose" data-reveal>
-        <p>My design work began with graphics, logos and print. Over the last year I've moved deeper into the strategic side: discovery, positioning and the rules that keep an identity consistent after the project ends. A logo is the visible part. The system behind it is what makes a brand last.</p>
-        <p>I also hold a B.Sc. in Computer Science from Ahmadu Bello University, which is why I build my systems and automation as carefully as I build the visuals.</p>
-        <p>Tell me what the brand needs to achieve. I'll ask the questions that get to the real brief, and I'll show my reasoning at every step so you can see why each decision was made.</p>
+        <p>Llumine Studios was founded in 2024 by Deuwel Yusuf in {site.location}. The studio works on brand strategy, logo design, visual identity systems and creative direction.</p>
+        <p>We start with discovery, positioning and the rules that keep an identity consistent after the project ends. A logo is the visible part. The system behind it is what makes a brand last.</p>
+        <p>Deuwel holds a B.Sc. in Computer Science from Ahmadu Bello University, which is why the systems behind each identity are built as carefully as the visuals.</p>
+        <p>Tell us what the brand needs to achieve. We'll ask the questions that get to the real brief, and show our reasoning at every step so you can see why each decision was made.</p>
         <div class="tags" style="margin-top:24px" aria-label="Industries">
           {industries.map((i) => <span class="tag">{i}</span>)}
         </div>
@@ -41,9 +42,9 @@ const industries = ['Real estate', 'Finance', 'Agtech', 'Edtech', 'Fashion', 'Be
   </section>
 
   <section class="container section" style="padding-top:0">
-    <div class="section-head"><h2>How <em>I work</em></h2></div>
+    <div class="section-head"><h2>Our <em>method</em></h2></div>
     <Process />
   </section>
 
-  <CTA tone="orange" />
+  <CTA tone="gold" />
 </Base>

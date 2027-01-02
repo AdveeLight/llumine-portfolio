@@ -12,7 +12,7 @@ const categories = [...new Set(projects.map((p) => p.data.category).filter(Boole
 const spans = workSpans(projects.length);
 const logo = readLogo();
 ---
-<Base title="Work" description="Brand strategy and identity projects by Deuwel Yusuf of Llumine Studios." tone="cream" footerTone="ink">
+<Base title="Work" description="Brand strategy and identity projects by Llumine Studios." tone="cream" footerTone="ink">
   <div class="container">
     <h1 class="visually-hidden">Work: selected brand projects</h1>
     {logo
@@ -43,8 +43,8 @@ const logo = readLogo();
       )}
 
     <section class="work-close">
-      <p>Every project here began with one question: why should this brand look the way it does? If you have a brand that needs an answer, I'd like to hear about it.</p>
-      <a class="pill" href="/services/">View my services <span class="arrow" aria-hidden="true">→</span></a>
+      <p>Every project here began with one question: why should this brand look the way it does? If you have a brand that needs an answer, we'd like to hear about it.</p>
+      <a class="pill" href="/services/">View our services <span class="arrow" aria-hidden="true">→</span></a>
     </section>
   </div>
 </Base>

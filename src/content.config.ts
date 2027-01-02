@@ -58,7 +58,7 @@ const projects = defineCollection({
     // Shown as a tag on tiles and used for the filter buttons on the Work page.
     category: z.string().optional(),
     // The colour field of this project's page.
-    tone: z.enum(['cream', 'ink', 'blue', 'violet', 'orange']).default('cream'),
+    tone: z.enum(['cream', 'ink', 'violet', 'gold', 'lilac']).default('cream'),
     // The client's own brand colour (hex). When set, it becomes the page colour.
     brandColor: z.string().optional(),
     textMode: z.enum(['auto', 'light', 'dark']).default('auto'),

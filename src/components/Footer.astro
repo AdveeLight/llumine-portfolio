@@ -1,6 +1,6 @@
 ---
 import site from '../content/settings/site.json';
-import PrismGraphic from './PrismGraphic.astro';
+import Bands from './Bands.astro';
 import { emphasize } from '../lib/helpers';
 interface Props { tone?: string; }
 const { tone = 'ink' } = Astro.props;
@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer" data-tone={tone}>
   <div class="container">
     <div class="foot-top">
-      <PrismGraphic />
+      <Bands />
       <div>
         <h2 set:html={emphasize(site.footerHeading)} />
         <a class="pill" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project <span class="arrow" aria-hidden="true">→</span></a>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          {site.upwork && <li><a href={site.upwork} rel="noopener" target="_blank">Hire me on Upwork</a></li>}
+          {site.upwork && <li><a href={site.upwork} rel="noopener" target="_blank">Hire us on Upwork</a></li>}
         </ul>
       </div>
       <div>

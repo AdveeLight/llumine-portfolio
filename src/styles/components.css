@@ -376,3 +376,18 @@
 
 .work-close { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-block: clamp(56px, 8vw, 120px) clamp(48px, 7vw, 96px); }
 .work-close p { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.2; letter-spacing: -0.012em; max-width: 28em; margin: 0; }
+
+/* ---------- Contact form ---------- */
+.form { max-width: 720px; margin: clamp(28px, 4vw, 48px) auto 0; display: grid; gap: 18px; text-align: left; }
+.form label { display: grid; gap: 8px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.form input, .form textarea {
+  font: 400 1.0625rem/1.4 var(--font-sans); letter-spacing: 0; text-transform: none;
+  color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 18px; padding: 14px 18px; width: 100%;
+}
+.form textarea { resize: vertical; min-height: 150px; }
+.form input:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 720px) { .form-row { grid-template-columns: 1fr; } }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.form-status { margin: 0; }
+.form-alt { text-align: center; margin: clamp(20px, 3vw, 32px) 0 0; }

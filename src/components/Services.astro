@@ -35,7 +35,7 @@ const rows = site.services.map((s, i) => ({
         </div>
         {s.proof.length > 0 && (
           <div class="svc-proof">
-            {s.proof.map((p, j) => <ProjectCard project={p!} index={j} small />)}
+            {s.proof.map((p, j) => <ProjectCard project={p!} index={j} small tones={['gold', 'lilac', 'ink']} />)}
           </div>
         )}
       </section>

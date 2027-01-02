@@ -14,20 +14,20 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  /** Page colour field: cream, ink, blue, violet or orange */
-  tone?: 'cream' | 'ink' | 'blue' | 'violet' | 'orange';
-  footerTone?: 'cream' | 'ink' | 'blue' | 'violet' | 'orange';
+  /** Page colour field: cream, ink, violet, gold or lilac */
+  tone?: 'cream' | 'ink' | 'violet' | 'gold' | 'lilac';
+  footerTone?: 'cream' | 'ink' | 'violet' | 'gold' | 'lilac';
   /** A custom brand-colour theme (used on project pages). Overrides tone. */
   theme?: BrandTheme;
 }
 const { title, description, image, tone = 'cream', footerTone, theme } = Astro.props;
 const fTone = footerTone ?? (tone === 'ink' ? 'cream' : 'ink');
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.studio}`;
-const desc = description ?? 'Brand strategy and identity design by Deuwel Yusuf of Llumine Studios.';
+const pageTitle = title ? `${title} | ${site.studio}` : `${site.studio} | Discover meaning`;
+const desc = description ?? 'Llumine Studios is an independent, strategy-led creative studio for startups: brand strategy, identity design and brand guidelines.';
 const og = image || site.ogImage;
 const ogUrl = og && Astro.site ? new URL(og, Astro.site).href : undefined;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const themeColors = { cream: '#f7f3ea', ink: '#111111', orange: '#e8431a', blue: '#2540f2', violet: '#6a35e8' };
+const themeColors = { cream: '#f4f1eb', ink: '#292929', gold: '#d2b477', lilac: '#aaa6bc', violet: '#7165c7' };
 ---
 <!doctype html>
 <html lang="en">

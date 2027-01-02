@@ -1,8 +1,8 @@
 ---
 // Large rounded media panel on the home page. Shows your looping video when one
-// is set in Site settings, otherwise a prism placeholder.
+// is set in Site settings, otherwise the Llumine palette bands.
 import site from '../content/settings/site.json';
-import PrismGraphic from './PrismGraphic.astro';
+import Bands from './Bands.astro';
 import VideoPanel from './VideoPanel.astro';
 const v = site.heroVideo ?? { src: '', poster: '' };
 ---
@@ -10,7 +10,7 @@ const v = site.heroVideo ?? { src: '', poster: '' };
   <VideoPanel src={v.src} poster={v.poster} label="Studio reel" />
 ) : (
   <div class="panel" data-tone="ink" aria-hidden="true">
-    <PrismGraphic />
+    <Bands />
     <img class="panel-logo" src="/logo-lockup-light.svg" alt="" width="300" height="109" />
   </div>
 )}

@@ -45,3 +45,10 @@ Pushing to GitHub rebuilds the site on Cloudflare. The project needs `wrangler.j
 
 ## Still to set up
 The editor login (`/admin`) needs a GitHub OAuth app and a small login helper on Cloudflare. Then set `repo:` and `base_url:` in `public/admin/config.yml`.
+
+
+## Identity and content notes (January 2027)
+- Colours and type come from the Llumine Studios identity file: Charcoal #292929, Soft White #F4F1EB, Blue Violet #7165C7, Warm Gold #D2B477, Muted Violet #AAA6BC. Page tones: cream, ink, violet, gold, lilac (see `src/styles/tokens.css`).
+- Logos in `public/` were extracted directly from the Illustrator file (`logo.svg` wordmark, `logo-lockup.svg`, `logo-lockup-light.svg`, `favicon.svg`).
+- Contact form: create a free key at web3forms.com, then paste it into Site settings, "Contact form key". Until a key is set the Contact page shows an email button instead.
+- Upwork is linked from the footer only.

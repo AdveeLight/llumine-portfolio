@@ -2,15 +2,15 @@
   "name": "Deuwel Yusuf",
   "studio": "Llumine Studios",
   "location": "Kano, Nigeria",
-  "headline": "Brand strategy, turned into *identities that hold together.*",
-  "intro": "I'm Deuwel Yusuf. I help businesses work out who they are, then design the mark, type, colour and rules that keep that identity consistent everywhere it appears.",
+  "headline": "Discover *meaning.*",
+  "intro": "Llumine Studios is an independent, strategy-led creative studio. We help startups discover what makes them distinctive and communicate it with clarity.",
   "email": "jonathanyusuf019@gmail.com",
   "upwork": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384",
   "ogImage": "/og.png",
   "services": [
     {
       "title": "Brand strategy",
-      "text": "Discovery, positioning, purpose and the attributes every design decision is tested against.",
+      "text": "Research, positioning, purpose, values and messaging, written down so every design decision has something to be tested against.",
       "projects": [
         "atlas-yard-capital",
         "euphoros-agrocorp-greentech"
@@ -18,7 +18,7 @@
     },
     {
       "title": "Logo and identity design",
-      "text": "Marks, wordmarks, colour and typography, built as a system rather than a single logo.",
+      "text": "Marks, wordmarks, colour, typography and imagery, built as one system rather than a single logo.",
       "projects": [
         "euphoros-agrocorp-greentech",
         "exampqa"
@@ -26,7 +26,7 @@
     },
     {
       "title": "Brand guidelines",
-      "text": "Lockups, clear space, minimum sizes and usage rules, so any team can apply the brand correctly.",
+      "text": "Lockups, clear space, minimum sizes, colour rules and applications, so any team can use the brand correctly.",
       "projects": [
         "atlas-yard-capital",
         "exampqa"
@@ -45,22 +45,18 @@
   },
   "closing": {
     "heading": "Got a brand that needs a *reason* behind it?",
-    "text": "Tell me where it is now and where it needs to go. I'll tell you honestly how I'd approach it."
+    "text": "Tell us where it is now and where it needs to go. We'll tell you honestly how we'd approach it."
   },
   "clients": [
     "Atlas Yard Capital",
     "ExamPQA",
-    "Euphoros Agrocorp Greentech",
+    "Euphoros Agrocorp GreenTech",
     "Alate"
   ],
   "socials": [
     {
       "label": "Instagram",
       "url": "https://www.instagram.com/a_d_vee/"
-    },
-    {
-      "label": "Upwork",
-      "url": "https://www.upwork.com/freelancers/~01bad9f0d11b9a9384"
     }
   ],
   "stats": [
@@ -85,5 +81,6 @@
       "text": "Working remotely with clients in any time zone."
     }
   ],
-  "footerHeading": "Let’s make your brand *make sense.*"
+  "footerHeading": "Let’s make your brand *make sense.*",
+  "formKey": ""
 }

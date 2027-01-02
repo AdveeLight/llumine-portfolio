@@ -74,9 +74,9 @@ collections:
         options:
           - { label: Cream, value: cream }
           - { label: Ink (near-black), value: ink }
-          - { label: Blue, value: blue }
           - { label: Violet, value: violet }
-          - { label: Orange, value: orange }
+          - { label: Gold, value: gold }
+          - { label: Lilac, value: lilac }
         hint: "Only used when no brand colour is set."
       - { label: Page headline, name: headline, widget: string, required: false, hint: "Optional big headline, for example Introducing Iru. Leave empty to use the title. Put *asterisks* around italic words." }
       - { label: Logo, name: logo, widget: image, required: false, hint: "Optional. Shown large at the top instead of a text headline. Upload the version that reads on the brand colour (SVG or PNG)." }
@@ -194,6 +194,7 @@ collections:
           - { label: Home page headline, name: headline, widget: string, hint: "Put *asterisks* around words to make them italic." }
           - { label: Home page intro, name: intro, widget: text }
           - { label: Email, name: email, widget: string }
+          - { label: Contact form key, name: formKey, widget: string, required: false, hint: "Your free Web3Forms access key. Leave empty to show an email button instead of the form." }
           - { label: Upwork link, name: upwork, widget: string, required: false }
           - { label: Link preview image, name: ogImage, widget: image, required: false, hint: "Shown when the site link is shared. 1200x630." }
           - { label: Portrait photo, name: portrait, widget: image, required: false, hint: "Shown on the About page. Portrait orientation, 4:5, under 500 KB." }

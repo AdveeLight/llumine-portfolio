@@ -12,23 +12,23 @@ export function emphasize(text: string): string {
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');
 
-export const TONES = ['cream', 'ink', 'blue', 'violet', 'orange'] as const;
+export const TONES = ['cream', 'ink', 'violet', 'gold', 'lilac'] as const;
 export type Tone = (typeof TONES)[number];
 
 /** A contrasting tone for placeholder panels, so they stand out on the page field. */
 export function panelTone(page: string): Tone {
   const map: Record<string, Tone> = {
-    cream: 'orange',
+    cream: 'gold',
     ink: 'violet',
-    blue: 'ink',
-    violet: 'orange',
-    orange: 'ink',
+    violet: 'ink',
+    gold: 'ink',
+    lilac: 'ink',
   };
   return map[page] ?? 'ink';
 }
 
 /** Placeholder tile colours, cycled by position. Replaced by real covers. */
-export const TILE_TONES: Tone[] = ['orange', 'blue', 'violet'];
+export const TILE_TONES: Tone[] = ['gold', 'violet', 'lilac'];
 
 // ---------- Brand colour pages ----------
 const CREAM = '#f7f3ea';

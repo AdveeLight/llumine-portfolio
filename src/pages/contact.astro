@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import PrismGraphic from '../components/PrismGraphic.astro';
+import Bands from '../components/Bands.astro';
 import site from '../content/settings/site.json';
 ---
-<Base title="Contact" description="Get in touch with Deuwel Yusuf of Llumine Studios." tone="orange" footerTone="ink">
+<Base title="Contact" description="Start a project with Llumine Studios, an independent, strategy-led creative studio." tone="gold" footerTone="ink">
   <section class="container hero">
     <h1 class="page-title">Let’s <em>talk.</em></h1>
   </section>
@@ -13,17 +13,36 @@ import site from '../content/settings/site.json';
   </div>
 
   <section class="container" style="padding-top:clamp(28px,4vw,56px)">
-    <div class="pill-row center">
-      <a class="pill pill--lg" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project <span class="arrow" aria-hidden="true">→</span></a>
-      {site.upwork && <a class="pill pill--lg" href={site.upwork} rel="noopener" target="_blank">Hire me on Upwork <span class="arrow" aria-hidden="true">→</span></a>}
-      <a class="pill pill--lg" href={`mailto:${site.email}`}>Write me a note <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <p class="lead" style="margin:clamp(28px,4vw,48px) auto 0;text-align:center">Tell me about the business, what isn't working yet and your timeline, and I'll reply with how I'd approach it.</p>
+    <p class="lead" style="margin:0 auto;text-align:center">Tell us about the business, what isn't working yet and your timeline, and we'll reply with how we'd approach it.</p>
+
+    {site.formKey ? (
+      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={site.formKey} />
+        <input type="hidden" name="subject" value="New enquiry from the Llumine Studios website" />
+        <input type="hidden" name="from_name" value="Llumine Studios website" />
+        <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+        <div class="form-row">
+          <label>Your name<input name="name" type="text" required autocomplete="name" /></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        </div>
+        <label>Company or project <span class="muted">(optional)</span><input name="company" type="text" autocomplete="organization" /></label>
+        <label>What do you need?<textarea name="message" rows="6" required></textarea></label>
+        <div class="form-foot">
+          <button class="pill" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    ) : (
+      <div class="pill-row center" style="margin-top:clamp(24px,3vw,36px)">
+        <a class="pill pill--lg" href={`mailto:${site.email}?subject=Project%20enquiry`}>Start a project <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    )}
+    <p class="form-alt">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
   </section>
 
   <section class="container section">
     <div class="clock-panel" data-tone="ink">
-      <PrismGraphic />
+      <Bands />
       <div class="clocks">
         <div>
           <div class="clock-city"><h2>{site.location.split(',')[0]}</h2><span class="clock-time" data-clock="kano" aria-live="off">--:--</span></div>
@@ -35,11 +54,25 @@ import site from '../content/settings/site.json';
         </div>
       </div>
     </div>
-    <div class="contact-lines">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-    </div>
   </section>
 </Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.form-status') as HTMLElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) { form.reset(); status.textContent = 'Thank you. We have your message and will reply soon.'; }
+        else status.textContent = 'Something went wrong. Please email us directly instead.';
+      } catch { status.textContent = 'Something went wrong. Please email us directly instead.'; }
+    });
+  }
+</script>
 
 <script>
   const fmt = (tz?: string) =>

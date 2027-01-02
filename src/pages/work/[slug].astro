@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
-import PrismGraphic from '../../components/PrismGraphic.astro';
+import Bands from '../../components/Bands.astro';
 import CaseSection from '../../components/CaseSection.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { brandTheme, hexOk, panelTone, emphasize } from '../../lib/helpers';
@@ -42,7 +42,7 @@ if (d.brandColor) {
 }
 const tone = d.tone;
 const footerTone = theme ? (theme.isDark ? 'cream' : 'ink') : tone === 'ink' ? 'cream' : 'ink';
-const ctaTone = theme ? (theme.orangeish ? 'cream' : 'orange') : tone === 'orange' ? 'cream' : 'orange';
+const ctaTone = theme ? (theme.orangeish ? 'cream' : 'gold') : tone === 'gold' ? 'cream' : 'gold';
 const panel = theme ? (theme.isDark ? 'cream' : 'ink') : panelTone(tone);
 ---
 <Base title={d.title} description={d.summary} image={d.cover || undefined} tone={tone} theme={theme} footerTone={footerTone}>
@@ -79,7 +79,7 @@ const panel = theme ? (theme.isDark ? 'cream' : 'ink') : panelTone(tone);
         ? <img src={d.cover} alt={`${d.title} brand identity`} width="1600" height="900" />
         : (
           <div class="panel" data-tone={panel} aria-hidden="true">
-            <PrismGraphic />
+            <Bands />
             <p class="panel-word">{d.client}</p>
           </div>
         )}
@@ -87,7 +87,7 @@ const panel = theme ? (theme.isDark ? 'cream' : 'ink') : panelTone(tone);
 
     {hasBody && (
       <div class="case-body">
-        <div class="side"><span class="label muted">What I did</span></div>
+        <div class="side"><span class="label muted">What we did</span></div>
         <div class="main prose"><Content /></div>
       </div>
     )}
